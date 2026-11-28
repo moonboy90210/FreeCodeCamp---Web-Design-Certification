@@ -63,11 +63,17 @@ function moveArtifact(id, gallery, year) {
   artifact.locations.push({ gallery, year });
 }
 
-function togglDisplayStatus(id) {
+function toggleDisplayStatus(id) {
   const artifact = collection[id];
+  artifact.onDisplay = !artifact.onDisplay;
 
-  artifact.onDisplay = !onDisplay
 }
+
+console.log(collection[102].onDisplay);
+
+toggleDisplayStatus(102)
+
+console.log(collection[102].onDisplay);
 
 console.log(moveArtifact(102, "Hall B", 2026));
 
