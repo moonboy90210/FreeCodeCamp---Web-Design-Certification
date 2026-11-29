@@ -71,6 +71,20 @@ function toggleDisplayStatus(id) {
 
 console.log(collection[102].onDisplay);
 
+
+function updateCurator(id, name){
+	const artifact = collection[id];
+	if (!artifact) {
+		return;
+	}
+
+	artifact.curator.name = name;
+}
+
+updateCurator(101, "Fran Sinclair")
+
+console.log(collection[101].curator.name);
+
 toggleDisplayStatus(102)
 
 console.log(collection[102].onDisplay);
