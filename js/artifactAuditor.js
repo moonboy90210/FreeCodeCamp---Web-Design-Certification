@@ -81,6 +81,15 @@ function updateCurator(id, name){
 	artifact.curator.name = name;
 }
 
+function buildSummary(id) {
+	const artifact = collection[id];
+
+	if(!artifact) {
+		return "Artifact not found";
+	}
+
+}
+
 updateCurator(101, "Fran Sinclair")
 
 console.log(collection[101].curator.name);
