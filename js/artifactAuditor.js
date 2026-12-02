@@ -87,8 +87,14 @@ function buildSummary(id) {
 	if(!artifact) {
 		return "Artifact not found";
 	}
+const currentLocation = artifact.locations[artifact.locations.length - 1];
+
+
+currentLocation.gallery
+
 
 }
+
 
 updateCurator(101, "Fran Sinclair")
 
