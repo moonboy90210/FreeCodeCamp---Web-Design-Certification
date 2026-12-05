@@ -33,6 +33,8 @@ console.log(collection[101].curator.name);
 function getArtifactTitle(id) {
   const artifact = collection[id];
 
+  // return artifact ? artifact.title : "Artifact not found";
+
   if (artifact) {
     return artifact.title;
   } else {
@@ -48,20 +50,27 @@ function addTag(id, tag) {
     return;
   }
 
-  if (!artifact.tags.includes(tag)) {
+  if (artifact && !artifact.tags.includes(tag)) {
     artifact.tags.push(tag);
   }
 }
+console.log(addTag(101, "royal"));
+console.log(collection[101].tags);
+
+
 
 function moveArtifact(id, gallery, year) {
   const artifact = collection[id];
 
-  if (!artifact) {
-    return;
+  if (artifact) {
+      artifact.locations.push({ gallery, year });
+
   }
 
-  artifact.locations.push({ gallery, year });
 }
+
+console.log(moveArtifact(102, "Hall B", 2026));
+console.log(collection[102].locations);
 
 function toggleDisplayStatus(id) {
   const artifact = collection[id];
@@ -70,15 +79,17 @@ function toggleDisplayStatus(id) {
 }
 
 console.log(collection[102].onDisplay);
+toggleDisplayStatus(102)
 
+console.log(collection[102].onDisplay);
 
 function updateCurator(id, name){
 	const artifact = collection[id];
-	if (!artifact) {
-		return;
+	if (artifact) {
+	artifact.curator.name = name;
+	 
 	}
 
-	artifact.curator.name = name;
 }
 
 function buildSummary(id) {
@@ -89,8 +100,7 @@ function buildSummary(id) {
 	}
 const currentLocation = artifact.locations[artifact.locations.length - 1];
 
-return `
-${artifact.title}
+return `${artifact.title}
 Category: ${artifact.category}
 Curator: ${artifact.curator.name}
 Current Gallery: ${currentLocation.gallery}
@@ -112,6 +122,4 @@ console.log(moveArtifact(102, "Hall B", 2026));
 
 console.log(collection[102].locations);
 
-console.log(addTag(101, "royal"));
 
-console.log(collection[101].tags);
