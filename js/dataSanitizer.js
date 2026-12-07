@@ -1,10 +1,10 @@
-function sanitizeLog(entry, disallowedCharacters) {
+function sanitizeLog(entry, str, disallowedCharacters) {
 const disallowedCharacters = ["e", "E", "o", "r"]
 
 for (const disallowedCharacters in entry) {
-	if (!Object.hasOwn(entry, disallowedCharacters)) continue;
+	if (!entry.hasOwn(disallowedCharacters)) continue;
 	
-	return entry.splice
+	return entry.splice("#")
 	
 	
 }
@@ -12,5 +12,6 @@ for (const disallowedCharacters in entry) {
 
 
 function cleanLogs(logs, disallowedCharacters) {
+	
 	
 }
