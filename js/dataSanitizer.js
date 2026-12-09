@@ -18,24 +18,19 @@ let logs_3 = [
   "/INFO: Disk usage stabilized"
 ]; 
 
-function sanitizeLog(entry, str, disallowedCharacters) {
-  const disallowedCharacters = ["e", "E", "o", "r"];
+function sanitizeLog(entry, disallowedCharacters) {
 
-  for (const disallowedCharacters in entry) {
-    if (!entry.hasOwn(disallowedCharacters)) {
-      return entry.splice("#");
-    }
+	let sanitized = entry;
+
+  for (const char of disallowedCharacters) {
+    sanitized = sanitized.replaceAll(char, "#");
   }
+
+  return sanitized;
 }
 
-function cleanLogs(logs, disallowedCharacters) {
-  const disallowedCharacters = ["e", "E", "o", "r"];
+console.log(sanitizeLog(
+  "DEBUG: Server started on port 3000",
+  ["a", "S", "r", "t"]
+));
 
-  for (const log of logs ) {
-	if (log.includes($)) {
-return "Sanitizing stopped. Failure Reason: Fatal character occurred."
-	} else {
-		return "Total Entry Count: X. Sanitized Entry Count: Y. Informational Entry Count: Z. Finished sanitizing logs."
-	}
-  } 
-}
