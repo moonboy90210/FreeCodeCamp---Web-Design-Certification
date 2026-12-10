@@ -34,3 +34,21 @@ console.log(sanitizeLog(
   ["a", "S", "r", "t"]
 ));
 
+
+function cleanLogs(logs, disallowedCharacters) {
+
+	const sanitized = 0
+	
+
+  const disallowedCharacters = ["e", "E", "o", "r"];
+
+  for (const log of logs ) {
+	if (log.includes($)) {
+return "Sanitizing stopped. Failure Reason: Fatal character occurred."
+	} else {
+		return "Total Entry Count: X. Sanitized Entry Count: Y. Informational Entry Count: Z. Finished sanitizing logs."
+	}
+  } 
+}
+
+
