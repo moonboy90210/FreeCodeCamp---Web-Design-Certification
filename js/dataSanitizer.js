@@ -34,21 +34,31 @@ console.log(sanitizeLog(
   ["a", "S", "r", "t"]
 ));
 
-
 function cleanLogs(logs, disallowedCharacters) {
+  let sanitizedCount = 0;
+  let informationalCount = 0;
 
-	const sanitized = 0
-	
+  for (const log of logs) {
+    if (log.includes("$")) {
+      return "Sanitizing stopped. Failure Reason: Fatal character occurred.";
+    }
 
-  const disallowedCharacters = ["e", "E", "o", "r"];
+        if (log.startsWith("/")) {
+      informationalCount++;
+      continue;
+    }
 
-  for (const log of logs ) {
-	if (log.includes($)) {
-return "Sanitizing stopped. Failure Reason: Fatal character occurred."
-	} else {
-		return "Total Entry Count: X. Sanitized Entry Count: Y. Informational Entry Count: Z. Finished sanitizing logs."
-	}
-  } 
+
+    const sanitizedLog = sanitizeLog(log, disallowedCharacters);
+
+    if (sanitizedLog !== log) {
+      sanitizedCount++;
+    } else {
+      informationalCount++;
+    }
+  }
+
+  return `Total Entry Count: ${logs.length}. Sanitized Entry Count: ${sanitizedCount}. Informational Entry Count: ${informationalCount}. Finished sanitizing logs.`;
 }
 
 
