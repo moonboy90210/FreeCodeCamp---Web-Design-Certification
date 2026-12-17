@@ -5,10 +5,49 @@ const equipmentLedger = {
   "4": { type: "iPad", status: "CheckedIn", borrower: { name: "", email: "" }, dueDate: "" }
 };
 
-checkoutDevice(ledger, assetTag, borrower){
+function serializeLedger(ledger) {
+  return JSON.stringify(ledger);
+}
+
+function loadLedger(json) {
+  return JSON.parse(json);
+}
+
+function checkoutDevice(ledger, assetTag, borrower) {
+
+	const updateLedger = loadLedger(serializeLedger(ledger));
+
+	if (!updateLedger[assetTag]) {
+		return {
+			ledger: updateLedger,
+			message: `Device ${assetTag} was not found.`
+		};
+		}
+		const device = updateLedger[assetTag]; 
+
+		if(device.status === "CheckedOut") {
+			return{
+				ledger: updateLedger,
+				message: `Devcie ${assetTag} is already checked out.`
+			};
+		}
+
+		device.borrower.name = borrower.name;
+		device.borrower.email = borrower.email;
+		device.status = "CheckedOut"
+
+		return {
+			ledger: updateLedger,
+				message: `Device ${assetTag} checked out to ${borrower.name}.`
+		};
 
 }
 
-checkinDevice(ledger, assetTag){
-	
+function checkinDevice(ledger, assetTag) {
+
+
+}
+
+function listOverdueDevices() {
+
 }
