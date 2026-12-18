@@ -45,6 +45,22 @@ function checkoutDevice(ledger, assetTag, borrower) {
 
 function checkinDevice(ledger, assetTag) {
 
+		const updatedLedger = loadLedger(serializeLedger(ledger));
+		const device = updatedLedger[assetTag];
+
+		if(!device) {
+			return {
+				ledger: updatedLedger,
+				message: `Device ${assetTag} was not found.`
+			};
+		}
+
+		device.borrower.name = "";
+		device.borrower.email = "";
+		device.dueDate ="";
+		device.status = "CheckedIn";
+
+		
 
 }
 
