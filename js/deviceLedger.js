@@ -60,6 +60,7 @@ function checkinDevice(ledger, assetTag) {
 		device.dueDate ="";
 		device.status = "CheckedIn";
 
+		return { ledger: updatedLedger, message: `Device ${assetTag} checked in successfully.` };
 		
 
 }
