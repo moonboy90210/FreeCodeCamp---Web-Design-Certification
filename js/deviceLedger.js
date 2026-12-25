@@ -60,11 +60,50 @@ function checkinDevice(ledger, assetTag) {
 		device.dueDate ="";
 		device.status = "CheckedIn";
 
-		return { ledger: updatedLedger, message: `Device ${assetTag} checked in successfully.` };
+		return { ledger: updatedLedger, message: `Device ${assetTag} checked in successfully.` }; 
 		
 
 }
 
-function listOverdueDevices() {
 
+function listOverdueDevices(ledger, today) {
+  const overdueDevices = [];
+
+  function convertDate(date) {
+    const [month, day, year] = date.split("/").map(Number);
+    return year * 10000 + month * 100 + day;
+  }
+
+  for (const assetTag in ledger) {
+    const device = ledger[assetTag];
+
+    if (
+      device.status === "CheckedOut" &&
+      device.dueDate &&
+      convertDate(device.dueDate) < convertDate(today)
+    ) {
+      overdueDevices.push({ assetTag, ...device });
+    }
+  }
+
+  overdueDevices.sort((a, b) => {
+    return convertDate(a.dueDate) - convertDate(b.dueDate);
+  });
+
+  return overdueDevices;
 }
+
+
+
+// function listOverdueDevices(ledger, today) {
+// 	const overdueDevices = [];
+
+// 		for (const assetTag in ledger) {
+// 			const device = ledger[assetTag];
+// 			if (device.status === "CheckedOut" && new Date(device.dueDate) < new Date(today)) {
+// 				overdueDevices.push({ assetTag, ...device });
+// 			}
+// 		}
+		
+// 	return overdueDevices;
+// }
