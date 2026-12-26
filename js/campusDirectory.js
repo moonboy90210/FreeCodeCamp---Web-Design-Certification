@@ -2,12 +2,17 @@ const rawData = {
   "Computer Science": {
     Dept_code: "CSE",
     programs: [
-      {
+      {  
         id: "CSE101",
         name: "Database Management System",
         room: "405",
         instructors: [
-          { id: "INS001", name: "Alejandro", email: "alejandro@example.com", officeHours: "Sun-Tue 10AM-12PM" },
+          {
+            id: "INS001",
+            name: "Alejandro",
+            email: "alejandro@example.com",
+            officeHours: "Sun-Tue 10AM-12PM",
+          },
           { id: "INS002", name: "Kenji", officeHours: null },
         ],
       },
@@ -16,7 +21,12 @@ const rawData = {
         name: "Data Structures",
         room: null,
         instructors: [
-          { id: "INS003", name: "Fatima", email: "fatima@example.com", officeHours: "Mon-Wed 10AM-2PM" },
+          {
+            id: "INS003",
+            name: "Fatima",
+            email: "fatima@example.com",
+            officeHours: "Mon-Wed 10AM-2PM",
+          },
         ],
       },
       {
@@ -24,7 +34,12 @@ const rawData = {
         name: "Operating Systems",
         room: "401",
         instructors: [
-          { id: "INS005", name: "Wei", email: "wei@example.com", officeHours: "Thu 1PM-3PM" },
+          {
+            id: "INS005",
+            name: "Wei",
+            email: "wei@example.com",
+            officeHours: "Thu 1PM-3PM",
+          },
         ],
       },
     ],
@@ -36,14 +51,21 @@ const rawData = {
         id: "BBA101",
         name: "Financial Accounting",
         room: "201",
-        instructors: [{ id: "INS004", name: "Sofia", email: "sofia@example.com" }],
+        instructors: [
+          { id: "INS004", name: "Sofia", email: "sofia@example.com" },
+        ],
       },
       {
         id: "BBA102",
         name: "Marketing Management",
         room: "204",
         instructors: [
-          { id: "INS006", name: "Robin", email: "robin@example.com", officeHours: "Tue-Thu 9AM-11AM" },
+          {
+            id: "INS006",
+            name: "Robin",
+            email: "robin@example.com",
+            officeHours: "Tue-Thu 9AM-11AM",
+          },
         ],
       },
       {
@@ -51,11 +73,30 @@ const rawData = {
         name: "Business Law",
         room: "203",
         instructors: [
-          { id: "INS007", name: "Priya", email: "priya@example.com", officeHours: "Mon 2PM-4PM" },
+          {
+            id: "INS007",
+            name: "Priya",
+            email: "priya@example.com",
+            officeHours: "Mon 2PM-4PM",
+          },
         ],
       },
     ],
   },
 };
 
-console.log(rawData);
+function getInstructorByEmail(email) {
+  for (const dept in rawData) {
+    for (const program of rawData[dept].programs) {
+      for (const instructor of program.instructors) {
+        if (instructor.email === email) {
+          return instructor;
+        }
+      }
+    }
+  }
+  return null;
+}
+
+console.log(rawData["Computer Science"].programs[1].instructors[0].officeHours);
+
