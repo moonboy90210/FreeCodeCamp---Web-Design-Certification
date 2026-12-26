@@ -83,6 +83,9 @@ const rawData = {
       },
     ],
   },
+  "Agriculture Science": {
+
+  },
 };
 
 function getInstructorByEmail(email) {
@@ -97,6 +100,16 @@ function getInstructorByEmail(email) {
   }
   return null;
 }
+console.log(getInstructorByEmail('fatima@example.com'));
+// console.log(rawData["Computer Science"].programs[1].instructors[0].officeHours);
 
-console.log(rawData["Computer Science"].programs[1].instructors[0].officeHours);
 
+function getInstructorByEmail(email){
+for (const dept in rawData){
+	const programs = rawData[dept].programs;
+   
+	for (const program of rawData[dept].programs){
+		console.log(programs);
+	}
+}
+}
