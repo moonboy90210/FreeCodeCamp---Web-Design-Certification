@@ -107,9 +107,10 @@ console.log(getInstructorByEmail('fatima@example.com'));
 function getInstructorByEmail(email){
 for (const dept in rawData){
 	const programs = rawData[dept].programs;
-   
-	for (const program of rawData[dept].programs){
-		console.log(programs);
+	for (const program of programs){
+		console.log(program);
 	}
+   
+	console.log(programs);
 }
 }
