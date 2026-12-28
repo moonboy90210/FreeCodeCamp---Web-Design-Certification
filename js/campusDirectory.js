@@ -2,7 +2,7 @@ const rawData = {
   "Computer Science": {
     Dept_code: "CSE",
     programs: [
-      {  
+      {
         id: "CSE101",
         name: "Database Management System",
         room: "405",
@@ -83,34 +83,20 @@ const rawData = {
       },
     ],
   },
-  "Agriculture Science": {
-
-  },
+  "Agriculture Science": {},
 };
+
+
+
 
 function getInstructorByEmail(email) {
   for (const dept in rawData) {
     for (const program of rawData[dept].programs) {
       for (const instructor of program.instructors) {
-        if (instructor.email === email) {
-          return instructor;
-        }
+		console.log(instructor); 
       }
+
     }
   }
-  return null;
 }
-console.log(getInstructorByEmail('fatima@example.com'));
-// console.log(rawData["Computer Science"].programs[1].instructors[0].officeHours);
 
-
-function getInstructorByEmail(email){
-for (const dept in rawData){
-	const programs = rawData[dept].programs;
-	for (const program of programs){
-		console.log(program);
-	}
-   
-	console.log(programs);
-}
-}
