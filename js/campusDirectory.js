@@ -86,17 +86,16 @@ const rawData = {
   "Agriculture Science": {},
 };
 
-
-
-
 function getInstructorByEmail(email) {
   for (const dept in rawData) {
     for (const program of rawData[dept].programs) {
       for (const instructor of program.instructors) {
-		console.log(instructor); 
+        if (instructor.email === email) {
+          return instructor.name;
+        }
       }
-
     }
   }
-}
 
+  return null;
+}
