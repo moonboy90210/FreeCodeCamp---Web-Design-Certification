@@ -1,6 +1,7 @@
 const rawData = {
   "Computer Science": {
     Dept_code: "CSE",
+	semsemester: "Fall 2024",
     programs: [
       {
         id: "CSE101",
@@ -86,6 +87,24 @@ const rawData = {
   "Agriculture Science": {},
 };
 
+function normalizeDirectory(rawData) {
+	const departmentsById = {};
+	const programsById = {};
+	const instructorsById = {};
+	const instructorsByEmail = {};
+
+	const departmentEntries = Object.entries(rawData);
+	
+
+	for (let i = 0; i < departmentEntries.length; i++) {
+		const [departmentName, departmentData] = departmentEntries[i];
+		console.log(departmentName);
+		console.log(departmentData);
+	}
+
+}
+
+
 function getInstructorByEmail(email) {
   for (const dept in rawData) {
     for (const program of rawData[dept].programs) {
@@ -99,3 +118,7 @@ function getInstructorByEmail(email) {
 
   return null;
 }
+
+console.log(getInstructorByEmail("alejandro@example.com"));
+console.log(getInstructorByEmail("fatima@example.com"));
+console.log(getInstructorByEmail("wei@example.com"));
