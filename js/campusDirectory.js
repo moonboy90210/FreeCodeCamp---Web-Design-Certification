@@ -98,8 +98,16 @@ function normalizeDirectory(rawData) {
 
 	for (let i = 0; i < departmentEntries.length; i++) {
 		const [departmentName, departmentData] = departmentEntries[i];
-		console.log(departmentName);
-		console.log(departmentData);
+		const departmentId = departmentData.Dept_code || `dept-${i + 1}`;
+
+		departmentsById[departmentId] = {
+			id: departmentId,
+			code: departmentData.Dept_code,
+			name: departmentName,
+			programsIds: [],
+		};
+
+		console.log(departmentsById[departmentId]);
 	}
 
 }
