@@ -108,10 +108,22 @@ function normalizeDirectory(rawData) {
 		};
 
 		console.log(departmentsById[departmentId]);
+
+
+		for (let j = 0; j < departmentData.programs.length; j++) {
+			const program = departmentData.programs[j];
+
+			programsById[program.id] = {...program,
+				departmentId: departmentId,};
+
+				console.log(programsById[program.id])
+		
+		}
+	}
 	}
 
-}
 
+normalizeDirectory(rawData);
 
 function getInstructorByEmail(email) {
   for (const dept in rawData) {
@@ -127,6 +139,6 @@ function getInstructorByEmail(email) {
   return null;
 }
 
-console.log(getInstructorByEmail("alejandro@example.com"));
-console.log(getInstructorByEmail("fatima@example.com"));
-console.log(getInstructorByEmail("wei@example.com"));
+// console.log(getInstructorByEmail("alejandro@example.com"));
+// console.log(getInstructorByEmail("fatima@example.com"));
+// console.log(getInstructorByEmail("wei@example.com"));
