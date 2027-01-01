@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script>
+function myFunction() {
+
+  const texts = ["Paragraph changed.", "Paragraph changed again.", "Paragraph changed once more!"];
+  
+  for (let i = 0; i < texts.length; i++) {
+    const para = texts[i].randomize();
+      console.log(para);
+
+  document.getElementById("demo").innerHTML = `<p>${para}</p>`;
+
+  }
+
+
+}
+</script>
+</head>
+<body>
+
+<h2>Demo JavaScript in Head</h2>
+
+<p id="demo">A Paragraph.</p>
+
+<button type="button" onclick="myFunction()">Try it</button>
+
+</body>
+</html> 
