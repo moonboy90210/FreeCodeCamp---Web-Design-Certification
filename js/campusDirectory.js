@@ -1,7 +1,7 @@
 const rawData = {
   "Computer Science": {
     Dept_code: "CSE",
-	semsemester: "Fall 2024",
+    semsemester: "Fall 2024",
     programs: [
       {
         id: "CSE101",
@@ -88,56 +88,53 @@ const rawData = {
 };
 
 function normalizeDirectory(rawData) {
-	const departmentsById = {};
-	const programsById = {};
-	const instructorsById = {};
-	const instructorsByEmail = {};
+  const departmentsById = {};
+  const programsById = {};
+  const instructorsById = {};
+  const instructorsByEmail = {};
 
-	const departmentEntries = Object.entries(rawData);
-	
+  const departmentEntries = Object.entries(rawData);
 
-	for (let i = 0; i < departmentEntries.length; i++) {
-		const [departmentName, departmentData] = departmentEntries[i];
-		const departmentId = departmentData.Dept_code || `dept-${i + 1}`;
+  for (let i = 0; i < departmentEntries.length; i++) {
+    const [departmentName, departmentData] = departmentEntries[i];
+    const departmentId = departmentData.Dept_code || `dept-${i + 1}`;
 
-		departmentsById[departmentId] = {
-			id: departmentId,
-			code: departmentData.Dept_code,
-			name: departmentName,
-			programsIds: [],
-		};
+    departmentsById[departmentId] = {
+      id: departmentId,
+      code: departmentData.Dept_code,
+      name: departmentName,
+      programsIds: [],
+    };
 
-		console.log(departmentsById[departmentId]);
+    console.log(departmentsById[departmentId]);
 
+    for (let j = 0; j < departmentData.programs.length; j++) {
+      const program = departmentData.programs[j];
 
-		for (let j = 0; j < departmentData.programs.length; j++) {
-			const program = departmentData.programs[j];
+      programsById[program.id] = { ...program, departmentId: departmentId };
 
-			programsById[program.id] = {...program,
-				departmentId: departmentId,};
+	  departmentsById[departmentId].programsIds.push(program.id);
+    }
+console.log(departmentsById[departmentId]);
 
-				console.log(programsById[program.id])
-		
-		}
-	}
-	}
-
+  }
+}
 
 normalizeDirectory(rawData);
 
-function getInstructorByEmail(email) {
-  for (const dept in rawData) {
-    for (const program of rawData[dept].programs) {
-      for (const instructor of program.instructors) {
-        if (instructor.email === email) {
-          return instructor.name;
-        }
-      }
-    }
-  }
+// function getInstructorByEmail(email) {
+//   for (const dept in rawData) {
+//     for (const program of rawData[dept].programs) {
+//       for (const instructor of program.instructors) {
+//         if (instructor.email === email) {
+//           return instructor.name;
+//         }
+//       }
+//     }
+//   }
 
-  return null;
-}
+//   return null;
+// }
 
 // console.log(getInstructorByEmail("alejandro@example.com"));
 // console.log(getInstructorByEmail("fatima@example.com"));
